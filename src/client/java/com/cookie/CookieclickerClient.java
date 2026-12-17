@@ -12,6 +12,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
@@ -82,7 +83,9 @@ public class CookieclickerClient implements ClientModInitializer {
 						CATEGORY // The category of the mapping.
 				));
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
-			boolean isPressed = client.mouseHandler.isLeftPressed();
+			MouseButtonInfo mbs = new MouseButtonInfo(0, 0);
+			boolean isPressed = mbs.isLeftMouse();
+			//boolean isPressed = MouseButtonInfo.isLeftMouse(); client.mouseHandler.onButton(100, new MouseButtonInfo(0, 1).isLeftMouse(), 0);
 
 			if (isPressed && !wasPressed && gameEnabled) {
 				cookieScale = 8.0f;
@@ -168,11 +171,11 @@ public class CookieclickerClient implements ClientModInitializer {
 				if(gc.input(key)) {
 					// Golden cookie success
 					Cookie.goldenCookieSuccess();
-					client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_TOAST_OUT, 2.0f));
+					client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_TOAST_OUT, 2.0f, 1.0f));
 					gc.active = false;
 				}
 				else {
-					client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 2.0f));
+					client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 2.0f, 1.0f));
 				}
 			}
 			keyStates[key] = isDown;
@@ -275,7 +278,7 @@ public class CookieclickerClient implements ClientModInitializer {
 				// Draw floating text
 				for(FloatingText t : activeTexts) {
 					float fadeOut = (5.0f - (float)t.age) / 5.0f;
-					int alpha = (int)(Mth.clamp(fadeOut, 0.0f, 1.0f) * 255);
+					int alpha = (int)(Math.clamp(fadeOut, 0.0f, 1.0f) * 255);
 					int color = (alpha << 24) | 0xFFFFFF;
 					if(Cookie.clickFrenzy) {
 						graphics.text(client.font, String.valueOf(Cookie.cookiesPerClick.multiply(BigDecimal.valueOf(777)).setScale(2, RoundingMode.HALF_UP)), (int)t.x, (int)t.y, color, true);

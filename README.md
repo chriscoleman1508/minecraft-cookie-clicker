@@ -1,5 +1,5 @@
 # 🍪 Cookie Clicker in Minecraft 
-This is a recreation of Cookie Clicker in Minecraft for Fabric 1.21.11 and 26.3
+This is a recreation of Cookie Clicker in Minecraft for Fabric 1.21.11 and 26.3+
 
 ## ⭐ Current features:
 - Buildings up to the wizard tower

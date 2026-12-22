@@ -7,6 +7,7 @@ import net.minecraft.client.gui.components.ContainerObjectSelectionList;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 
@@ -31,7 +32,7 @@ public class UpgradeScreen extends Screen {
                 u.purchase();
                 Cookie.UPGRADES.remove(u);
                 // Levelup sound
-                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.PLAYER_LEVELUP, 1.0f));
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.PLAYER_LEVELUP), 1.0f, 1.0f));
                 this.rebuildWidgets(); // refresh when bought
             }).bounds(x, y, buttonWidth, 20).tooltip(Tooltip.create(Component.literal(u.generateTooltip()))).build();
 
@@ -57,7 +58,7 @@ public class UpgradeScreen extends Screen {
                 u.purchased = true;
                 Cookie.KITTENS.remove(u);
                 // Levelup sound
-                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.PLAYER_LEVELUP, 1.0f));
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.PLAYER_LEVELUP), 1.0f, 1.0f));
                 this.rebuildWidgets(); // refresh when bought
             }).bounds(x, y, buttonWidth, 20).tooltip(Tooltip.create(Component.literal("You gain more CpS the more milk you have"))).build();
 
@@ -82,7 +83,7 @@ public class UpgradeScreen extends Screen {
                 u.purchased = true;
                 Cookie.CLICK_UPGRADES.remove(u);
                 // Levelup sound
-                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.PLAYER_LEVELUP, 1.0f));
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.PLAYER_LEVELUP), 1.0f, 1.0f));
                 this.rebuildWidgets(); // refresh when bought
             }).bounds(x, y, buttonWidth, 20).tooltip(Tooltip.create(Component.literal("Clicking gains 1% of CPS"))).build();
 
@@ -100,8 +101,8 @@ public class UpgradeScreen extends Screen {
         }
     }
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         graphics.text(this.font, "Purchase Upgrades", (this.width / 2) - (this.font.width("Purchase Upgrades") / 2), 10, 0xFFFFFFFF, true);
     }
 }

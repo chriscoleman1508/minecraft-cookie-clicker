@@ -12,8 +12,8 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonInfo;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -85,7 +85,7 @@ public class CookieclickerClient implements ClientModInitializer {
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			MouseButtonInfo mbs = new MouseButtonInfo(0, 0);
 			boolean isPressed = mbs.isLeftMouse();
-			//boolean isPressed = MouseButtonInfo.isLeftMouse(); client.mouseHandler.onButton(100, new MouseButtonInfo(0, 1).isLeftMouse(), 0);
+			isPressed = client.options.keyAttack.isDown();
 
 			if (isPressed && !wasPressed && gameEnabled) {
 				cookieScale = 8.0f;
@@ -183,14 +183,14 @@ public class CookieclickerClient implements ClientModInitializer {
 	}
 
 	private HudElement hudLayer() {
-		return (graphics, deltaTracker) -> {
+		return (graphics) -> {
 			if (gameEnabled) {
 				var client = Minecraft.getInstance();
 
 				if(client.gui.screen() != null) {
 					return;
 				}
-				totalTickProgress += deltaTracker.getGameTimeDeltaPartialTick(true);
+				this.totalTickProgress += graphics.deltaTracker().getGameTimeDeltaPartialTick(true);
 				Matrix3x2fStack matrices = graphics.pose();
 
 				if(Cookie.frenzy || Cookie.clickFrenzy) {
@@ -269,7 +269,7 @@ public class CookieclickerClient implements ClientModInitializer {
 				// cookie texture
 				Identifier texture = Identifier.fromNamespaceAndPath("minecraft", "textures/item/cookie.png");
 				// renderLayer, texture, x, y, u, v, width, height, textureWidth, textureHeight
-				graphics.blit(RenderPipelines.GUI_TEXTURED, texture, -8, -8, 0, 0, 16, 16, 16, 16);
+				graphics.blit(GuiPipeline.TEXTURED, texture, -8, -8, 0, 0, 16, 16, 16, 16);
 				matrices.popMatrix();
 
 				matrices.pushMatrix();

@@ -155,7 +155,7 @@ public class Cookie {
             handMadeCookies = handMadeCookies.add(cookiesPerClick.multiply(BigDecimal.valueOf(777)));
         }
         if (gameEnabled) {
-            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.GENERIC_EAT, 0.8f + (float) Math.random() * 0.4f));
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.GENERIC_EAT, 1.0f, 0.8f + (float) Math.random() * 0.4f));
         }
     }
 
